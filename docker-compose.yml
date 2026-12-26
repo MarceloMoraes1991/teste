@@ -1,0 +1,15 @@
+# Opcional: sobe só o MariaDB. Use os mesmos valores no backend/.env
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: psiclinica
+      MARIADB_USER: psiclinica_user
+      MARIADB_PASSWORD: troque_esta_senha
+      MARIADB_ROOT_PASSWORD: troque_a_senha_root
+    ports: ["3306:3306"]
+    volumes: ["psiclinica_db:/var/lib/mysql"]
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+volumes:
+  psiclinica_db:
